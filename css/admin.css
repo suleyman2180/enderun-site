@@ -1,0 +1,81 @@
+* { box-sizing:border-box }
+[hidden] { display:none!important }
+body { margin:0; background:#f1f4f9; color:#192a44; font:16px/1.5 system-ui,sans-serif }
+h1,h2,h3,p { margin:0 }
+h1 { font: bold clamp(1.8rem,4vw,2.5rem) Georgia,serif; letter-spacing:-.03em }
+small { display:block; font-size:.7rem; letter-spacing:.16em; font-weight:750; color:#516785; margin-bottom:.4rem }
+p { color:#536580; font-size:.94rem }
+a { color:inherit }
+button,input,select,textarea { font:inherit }
+button { cursor:pointer; color:white; border:0; background:#194cbc; border-radius:10px; font-weight:650; padding:.72rem 1.1rem; font-size:.93rem }
+button:hover { filter:brightness(1.12) }
+button:disabled { opacity:.55; cursor:wait }
+.secondary { color:#1d4491; background:#ebf1fd }
+.danger { color:#a7303e; background:#fff0f1 }
+label { display:grid; gap:.38rem; font-size:.88rem; font-weight:650; min-width:0 }
+input:not([type=checkbox]),select,textarea { font-weight:400; width:100%; min-width:0; border:1px solid #c9d4e5; border-radius:9px; padding:.7rem; background:white; color:#172845; font-size:1rem }
+textarea { resize:vertical }
+input[type=checkbox] { width:20px; height:20px; accent-color:#194cbc }
+.check,.brand,header,.links,.actions,.posterBox { display:flex; align-items:center; gap:.8rem }
+header,.links { justify-content:space-between; flex-wrap:wrap }
+header { margin-bottom:1rem }
+.login,aside { background:radial-gradient(ellipse at top left,#1c3763,transparent 65%),#091831; color:white }
+.login { min-height:100dvh; display:grid; place-items:center; padding:1rem }
+form { display:grid; gap:1.1rem }
+.login form { max-width:420px; width:100%; background:#102344; border:1px solid #ffffff29; padding:clamp(1.2rem,5vw,2.6rem); border-radius:22px }
+.login small,.brand small { color:#f4cf83; margin:0 }
+.login button { background:#ffda8b; color:#102344 }
+.login a { font-size:.9rem; text-align:center }
+#panel { display:grid; grid-template-columns:250px minmax(0,1fr) }
+aside { padding:2rem 1.2rem; position:sticky; top:0; height:100dvh; display:flex; flex-direction:column; gap:3rem }
+.brand { font: bold 1.6rem Georgia,serif }
+.brand small { font:600 .62rem system-ui; margin-top:.25rem }
+nav { display:grid; gap:.4rem }
+aside button { background:transparent; text-align:left; color:#d1deef }
+nav button[aria-current] { color:#ffe0a2; background:#ffffff16; box-shadow:inset 3px 0 #efc67a }
+.links { margin-top:auto; font-size:.86rem }
+.workspace { width:min(100%,1160px); padding:clamp(1rem,4vw,3.5rem); margin:auto; align-self:start; margin-top:0 }
+#cards,#clubForms,#records,.paper { margin-top:1.6rem }
+#cards,#clubForms,#records { display:grid; gap:1.25rem }
+#cards { grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr)) }
+article,.paper,details { border:1px solid #dce4ee; border-radius:16px; background:white; padding:1.3rem; box-shadow:0 4px 15px #14254304; min-width:0; overflow-wrap:anywhere }
+article { padding:0; overflow:hidden; display:flex; flex-direction:column }
+article img { width:100%; height:185px; object-fit:contain; background:#0a162e }
+article div { padding:1rem 1.2rem }
+article h3 { margin:.65rem 0; line-height:1.35 }
+.actions { margin-top:auto; padding-top:0 }
+.badge,#state { display:inline-block; background:#edf1f7; color:#415773; font-size:.8rem; border-radius:99px; padding:.3rem .75rem; font-weight:bold }
+.live,#state.live { color:#086746; background:#d7f7e9 }
+.paper { max-width:760px; margin-top:1rem }
+.paper button { justify-self:start }
+summary { cursor:pointer; font-weight:700 }
+details p { margin:.7rem 0 }
+dialog { width:min(94%,660px); border:0; border-radius:18px; padding:1.6rem; color:inherit; max-height:92dvh }
+dialog::backdrop { background:#091733b8 }
+dialog header { margin:0 }
+body:has(dialog[open]) { overflow:hidden }
+.pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem }
+.posterBox { background:#f2f5fa; padding:1rem; border-radius:12px }
+.posterBox div { min-width:0 }
+.posterBox p { margin:.45rem 0; font-size:.8rem }
+#preview { width:26%; height:130px; object-fit:contain }
+#toast { position:fixed; bottom:1rem; right:1rem; max-width:calc(100vw - 2rem); background:#112746; color:white; padding:1rem 1.5rem; border-radius:12px; box-shadow:0 8px 30px #0003 }
+[role=alert] { color:#a7303e }
+@media(max-width:760px) {
+  #panel { display:block }
+  aside { position:static; height:auto; padding:1rem; gap:1rem }
+  nav { grid-template-columns:1fr 1fr }
+  .links { margin:0 }
+  .pair { grid-template-columns:1fr }
+  dialog { padding:1rem }
+  .posterBox { flex-direction:column; align-items:stretch }
+  #preview { width:100% }
+}
+
+.brand img,.login img { aspect-ratio:1; object-fit:cover; object-position:left }
+.login p { color:#ffe0a2 }
+#preview { background:#0c1b37; border-radius:8px }
+article .event-cover { padding:10%; background:radial-gradient(ellipse at top,#205881,#09182e) }
+article .ahsan { background:radial-gradient(ellipse at top,#684c28,#171728) }
+article .ahenkk { background:radial-gradient(ellipse at top,#813d3d,#15152a) }
+article .soset,article .all { background:radial-gradient(ellipse at top,#136660,#09182e) }

@@ -93,7 +93,7 @@
           </p>
         </div>
         <div>
-          <a href="galeri.html" class="btn btn-secondary btn-sm">
+          <a href="galeri.html?kategori=etkinlik#galeri" class="btn btn-secondary btn-sm">
             🖼️ Geçmiş Etkinlikler (Foto Galeri)
           </a>
         </div>
@@ -107,18 +107,18 @@
       
       <div class="events-board-wrapper">
         
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;">
-          <div>
-            <span style="font-size: 0.82rem; color: var(--gold-300); font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">GÜNCEL DÖNEM TAKVİMİ</span>
-            <h2 style="color: #fff; font-size: 1.8rem; margin: 0.3rem 0;">Eylül 2026 Faaliyet Panosu</h2>
-          </div>
-          <span style="background: rgba(0, 242, 254, 0.1); color: var(--cyan-accent); border: 1px solid rgba(0, 242, 254, 0.3); padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 700;">
-            Aktif Ay Planı
-          </span>
+        <div class="board-heading">
+          <h2>Etkinlik takvimi</h2>
+          <select id="eventFilter" aria-label="Etkinlik zamanı" hidden>
+            <option value="all">Tüm etkinlikler</option>
+            <option value="future">Yaklaşanlar</option>
+            <option value="weekly">Haftalık program</option>
+            <option value="past">Geçmiş etkinlikler</option>
+          </select>
         </div>
 
         <!-- 3 Sütunlu Güncel Ay Görevleri -->
-        <div class="events-assignment-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.8rem;">
+        <div class="events-assignment-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 1.8rem;">
           
           <!-- 1. BÜYÜK ETKİNLİK (CUMA AKŞAMI) -->
           <div class="event-card">
@@ -236,5 +236,6 @@
   </footer>
 
   <script src="js/main.js"></script>
+  <script src="js/site.js"></script>
 </body>
 </html>

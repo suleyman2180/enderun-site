@@ -1,0 +1,16 @@
+{
+  "name": "enderun-site",
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "sharp": "^0.35.6"
+  }
+}

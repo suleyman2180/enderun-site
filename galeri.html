@@ -82,17 +82,20 @@
   </section>
 
   <!-- Gallery Section -->
-  <section class="section-padding">
-    <div class="container">
-      
-      <!-- Filter Bar -->
-      <div class="gallery-filter-bar">
-        <button class="gallery-filter-btn active" data-filter="all">Tümü</button>
-        <button class="gallery-filter-btn" data-filter="yurt">🏢 Yurt İçi &amp; Dışı</button>
-        <button class="gallery-filter-btn" data-filter="odalar">🛠️ Kulüp Odaları &amp; Atölyeler</button>
-        <button class="gallery-filter-btn" data-filter="etkinlik">📜 Geçmiş Etkinlikler &amp; Faaliyetler</button>
+  <section id="galeri" class="container" aria-label="Galeri">
+      <div class="gallery-tools" hidden>
+        <div class="gallery-filter-bar" role="group" aria-label="Kategori">
+          <button class="gallery-filter-btn" data-filter="all">Tümü</button>
+          <button class="gallery-filter-btn" data-filter="yurt">Yurt</button>
+          <button class="gallery-filter-btn" data-filter="odalar">Kulüp odaları</button>
+          <button class="gallery-filter-btn" data-filter="etkinlik">Etkinlikler</button>
+        </div>
+        <input type="search" id="gallerySearch" aria-label="Galeride ara" placeholder="Galeride ara…">
       </div>
-
+      <div class="gallery-summary" hidden>
+        <span role="status"></span>
+        <button type="button" hidden>Filtreleri temizle</button>
+      </div>
       <!-- Gallery Grid -->
       <div class="gallery-grid">
         
@@ -171,17 +174,22 @@
 
       </div>
 
-    </div>
   </section>
 
-  <!-- Lightbox Modal -->
-  <div id="galleryLightbox" class="lightbox-modal">
-    <button id="lightboxClose" class="lightbox-close" aria-label="Kapat">✕</button>
+  <dialog id="galleryLightbox" aria-labelledby="lightboxCaption">
     <div class="lightbox-content">
-      <img id="lightboxImg" src="" alt="Galeri Detay Görseli" class="lightbox-img">
-      <div id="lightboxCaption" class="lightbox-caption"></div>
+      <button id="lightboxClose" aria-label="Kapat" autofocus>✕</button>
+      <img id="lightboxImg" alt="">
+      <div class="lightbox-controls">
+        <button id="previousPhoto" aria-label="Önceki görsel">←</button>
+        <div aria-live="polite" aria-atomic="true">
+          <strong id="lightboxCaption"></strong>
+          <span id="photoPosition"></span>
+        </div>
+        <button id="nextPhoto" aria-label="Sonraki görsel">→</button>
+      </div>
     </div>
-  </div>
+  </dialog>
 
   <!-- Footer -->
   <footer class="site-footer">
@@ -228,5 +236,6 @@
 
   <script src="js/galeri-data.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/galeri.js"></script>
 </body>
 </html>

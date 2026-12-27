@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>2026 - 2027 Ön Kayıt Başvuru Formu | Ahmediye Enderun Talebe Yurdu (İzmir Bornova)</title>
-  <meta name="description" content="Ahmediye Enderun Talebe Yurdu 2026-2027 eğitim öğretim yılı AÖL lise ön kayıt ve mülakat başvuru formu.">
+  <title>Ön Kayıt Başvuru Formu | Ahmediye Enderun Talebe Yurdu (İzmir Bornova)</title>
+  <meta name="description" content="Ahmediye Enderun Talebe Yurdu AÖL lise ön kayıt ve mülakat başvuru formu.">
   
   <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
   <link rel="stylesheet" href="css/style.css">
@@ -90,7 +90,10 @@
       border-radius: var(--radius-xl);
       max-width: 580px;
       width: 100%;
-      padding: 3rem 2.5rem;
+      padding: clamp(1rem, 4vw, 2.5rem);
+      max-height: 90dvh;
+      overflow: auto;
+      overflow-wrap: anywhere;
       text-align: center;
       box-shadow: var(--shadow-lg), 0 0 50px rgba(212, 175, 55, 0.25);
       position: relative;
@@ -108,9 +111,9 @@
     .registration-closed-notice {
       position: absolute;
       z-index: 20;
-      top: 50%;
+      top: 2rem;
       left: 50%;
-      transform: translate(-50%, -50%);
+      transform: translateX(-50%);
       width: min(90%, 560px);
       padding: 2rem 1.5rem;
       text-align: center;
@@ -131,6 +134,13 @@
       color: #e2e8f0;
       line-height: 1.7;
     }
+    .container-narrow:not(.registration-closed) .registration-closed-notice {
+      position: static;
+      transform: none;
+      margin: 0 auto 2rem;
+    }
+    .registration-closed-notice { overflow-wrap: anywhere; }
+    .registration-closed-notice p { white-space: pre-line; }
   </style>
 </head>
 <body>
@@ -165,7 +175,7 @@
   <!-- Page Banner -->
   <section class="page-banner">
     <div class="container">
-      <span class="badge-1972">2026 - 2027 EĞİTİM DÖNEMİ</span>
+      <span class="badge-1972">BAŞVURU DÖNEMİ</span>
       <h1 style="color: #fff; margin: 0.8rem 0;"><span class="gold-gradient">Ön Kayıt &amp; Mülakat Başvurusu</span></h1>
       <p style="max-width: 650px; margin: 0 auto; color: #cbd5e1;">
         Açık Öğretim Lisesi (AÖL) talebelerimiz için Ahmediye Enderun Talebe Yurdu ön kayıt formu.
@@ -180,7 +190,12 @@
 
   <!-- Form Section -->
   <section class="section-padding">
-    <div class="container container-narrow">
+    <div class="container container-narrow registration-closed">
+      <div class="registration-closed-notice" role="status">
+        <h2>Başvurular kapalı</h2>
+        <p id="periodDates"></p>
+        <p id="periodNotice">Yeni başvuru tarihleri bu sayfadan duyurulacaktır.</p>
+      </div>
       
       <div class="app-form-wrapper" inert aria-hidden="true">
         
@@ -209,7 +224,7 @@
         </div>
 
         <!-- Form -->
-        <form id="enderunAppForm">
+        <form id="enderunAppForm" method="post">
           
           <!-- ═══ STEP 1: Talebe Bilgileri ═══ -->
           <div class="wizard-step-panel" style="display: block;">
@@ -219,11 +234,6 @@
               <div class="form-group">
                 <label class="form-label" for="ogrenciAdSoyad">Talebenin Adı ve Soyadı <span class="req">*</span></label>
                 <input type="text" id="ogrenciAdSoyad" class="form-input" placeholder="Örn: Mehmet Fatih" required>
-              </div>
-
-              <div class="form-group">
-                <label class="form-label" for="ogrenciTc">T.C. Kimlik Numarası <span class="req">*</span></label>
-                <input type="text" id="ogrenciTc" class="form-input" maxlength="11" placeholder="11 haneli T.C. No" required>
               </div>
 
               <div class="form-group">
@@ -330,6 +340,7 @@
             </div>
           </div>
 
+          <p role="alert" id="applicationError" style="color:#fda4af"></p>
         </form>
 
       </div>
@@ -344,12 +355,12 @@
       <span class="badge-1972" style="margin-bottom: 1rem;">BAŞVURUNUZ ALINDI</span>
       <h2 style="color: #fff; font-size: 1.8rem; margin-bottom: 0.6rem;">Tebrikler, <span id="modalStudentName" class="gold-gradient">Talebe</span>!</h2>
       <p style="color: #cbd5e1; font-size: 0.95rem; line-height: 1.7; margin-bottom: 1.5rem;">
-        Ahmediye Enderun Talebe Yurdu (İzmir Bornova) 2026-2027 ön kayıt başvurunuz başarıyla alınmıştır.
+        Ahmediye Enderun Talebe Yurdu (İzmir Bornova) ön kayıt başvurunuz başarıyla alınmıştır.
       </p>
 
       <div style="background: rgba(13, 22, 45, 0.9); border: 1.5px dashed var(--gold-500); border-radius: var(--radius-md); padding: 1.2rem; margin-bottom: 1.8rem;">
         <span style="font-size: 0.8rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 1px;">BAŞVURU TAKİP NUMARANIZ</span>
-        <div id="modalRefCode" style="font-family: 'Cinzel', monospace; font-size: 1.8rem; font-weight: 800; color: var(--gold-300); letter-spacing: 2px; margin-top: 4px;">END-2026-84920</div>
+        <div id="modalRefCode" style="font-family: 'Cinzel', monospace; font-size: 1.8rem; font-weight: 800; color: var(--gold-300); letter-spacing: 2px; margin-top: 4px;"></div>
       </div>
 
       <p style="font-size: 0.85rem; color: #94a3b8; margin-bottom: 2rem;">
@@ -408,5 +419,6 @@
 
   <script src="js/main.js"></script>
   <script src="js/basvuru.js"></script>
+  <script src="js/site.js"></script>
 </body>
 </html>

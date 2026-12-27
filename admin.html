@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Enderun Yönetim Paneli</title>
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="icon" href="assets/images/logo.svg">
+</head>
+<body>
+  <main class="login" hidden>
+    <form id="login">
+      <img src="assets/images/logo.svg" width="76" alt="">
+      <small>AHMEDİYE ENDERUN</small>
+      <h1>Yönetici girişi</h1>
+      <label>Yönetici parolası<input type="password" name="password" autocomplete="current-password" required></label>
+      <button>Giriş yap →</button>
+      <a href="/">Siteye dön</a>
+    </form>
+  </main>
+  <div id="panel" hidden>
+    <aside>
+      <div class="brand"><img src="assets/images/logo.svg" width="48" alt=""><div>Enderun<small>YÖNETİM PANELİ</small></div></div>
+      <nav aria-label="Yönetim">
+        <button data-page="events">Etkinlikler</button>
+        <button data-page="clubs">Kulüpler</button>
+        <button data-page="period">Başvuru dönemi</button>
+        <button data-page="applications">Başvurular</button>
+      </nav>
+      <div class="links"><a href="/" target="_blank" rel="noopener">Siteyi aç ↗</a><button id="logout">Çıkış yap</button></div>
+    </aside>
+    <main class="workspace">
+      <section id="events">
+        <header><div><small>AYLIK PANO</small><h1>Etkinlikler</h1></div><button id="add">＋ Yeni etkinlik</button></header>
+        <p>Yayımlanan etkinlikler ana sayfada, aylık panoda ve TV ekranında görünür.</p>
+        <div id="cards"></div>
+      </section>
+      <section id="clubs" hidden>
+        <header><div><small>İÇERİK</small><h1>Kulüpler</h1></div></header>
+        <p>Açıklamalar ana sayfada ve kulüp sayfasında birlikte güncellenir.</p>
+        <div id="clubForms"></div>
+      </section>
+      <section id="period" hidden>
+        <header><div><small>ÖN KAYIT</small><h1>Başvuru dönemi</h1></div><span id="state"></span></header>
+        <form id="periodForm" class="paper">
+          <label>Dönem adı<input name="label" required maxlength="60" placeholder="2026 - 2027"></label>
+          <div class="pair">
+            <label>Başlangıç<input type="datetime-local" name="start"></label>
+            <label>Bitiş<input type="datetime-local" name="end"></label>
+          </div>
+          <p>Saatler Türkiye saatidir. Bitiş saatinde form otomatik kapanır.</p>
+          <label>Başvuru sayfasındaki duyuru<textarea name="notice" rows="4" maxlength="500"></textarea></label>
+          <label class="check"><input name="enabled" type="checkbox"> Belirlenen tarihlerde başvuru kabul et</label>
+          <button>Dönemi kaydet</button>
+        </form>
+      </section>
+      <section id="applications" hidden>
+        <header><div><small>ÖN KAYIT</small><h1>Başvurular</h1></div><button id="refresh">Yenile</button></header>
+        <label>Öğrenci, dönem veya takip numarası ara<input type="search" id="query"></label>
+        <div id="records"></div>
+      </section>
+    </main>
+  </div>
+  <dialog aria-labelledby="editorTitle">
+    <form id="editor">
+      <header><h2 id="editorTitle"></h2><button class="secondary" id="cancel" type="button" aria-label="Kapat">✕</button></header>
+      <label>Etkinlik adı<input name="title" maxlength="120" required></label>
+      <div class="pair">
+        <label>Kulüp<select name="club"></select></label>
+        <label>Tür<select name="kind"><option>Büyük etkinlik</option><option>İkram</option><option>Atölye</option><option>Diğer</option></select></label>
+      </div>
+      <label>Açıklama<textarea name="description" rows="3" required maxlength="1500"></textarea></label>
+      <label>Yer<input name="location" maxlength="150" required></label>
+      <div class="pair">
+        <label>Tarih ve saat (Türkiye)<input type="datetime-local" name="date"></label>
+        <label>Tarih yoksa program<input name="schedule" maxlength="120" placeholder="Her salı 20.00"></label>
+      </div>
+      <div class="posterBox">
+        <img id="preview" alt="Afiş önizlemesi">
+        <div>
+          <label>Afiş yükle<input type="file" name="file" accept="image/png,image/jpeg,image/webp"></label>
+          <p>JPG, PNG veya WebP · En fazla 5 MB · Afiş yoksa yurt logosu görünür.</p>
+          <button type="button" class="secondary" id="remove">Afişi kaldır</button>
+        </div>
+      </div>
+      <label class="check"><input name="published" type="checkbox"> Sitede yayımla</label>
+      <button id="save">Taslağı kaydet</button>
+      <p role="alert"></p>
+    </form>
+  </dialog>
+  <div role="status" id="toast" hidden></div>
+  <script src="js/admin.js"></script>
+</body>
+</html>

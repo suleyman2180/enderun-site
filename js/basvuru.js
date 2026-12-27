@@ -32,17 +32,17 @@ function initApplicationWizard() {
       }
     });
 
-    window.scrollTo({ top: form?.offsetTop - 100 || 0, behavior: 'smooth' });
+    form.scrollIntoView({ behavior:'smooth' });
   }
 
   nextBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       const currentPanel = steps[currentStep];
-      const requiredInputs = currentPanel.querySelectorAll('input[required], select[required]');
+      const requiredInputs = currentPanel.querySelectorAll('input, select');
       let isValid = true;
 
       requiredInputs.forEach(input => {
-        if (!input.value.trim()) {
+        if ((input.required && !input.value.trim()) || !input.reportValidity()) {
           isValid = false;
           input.style.borderColor = '#ef4444';
           input.addEventListener('input', () => {
@@ -74,24 +74,32 @@ function initApplicationWizard() {
     });
   });
 
-  // Handle Form Submission
-  form?.addEventListener('submit', (e) => {
-    e.preventDefault();
-
-    const refCode = 'END-' + new Date().getFullYear() + '-' + Math.floor(10000 + Math.random() * 90000);
-    const studentName = document.getElementById('ogrenciAdSoyad')?.value || 'Değerli Talebe';
-
-    const modal = document.getElementById('successModal');
-    const refEl = document.getElementById('modalRefCode');
-    const nameEl = document.getElementById('modalStudentName');
-
-    if (refEl) refEl.textContent = refCode;
-    if (nameEl) nameEl.textContent = studentName;
-
-    if (modal) {
-      modal.classList.add('active');
-    } else {
-      alert('Başvurunuz başarıyla alındı! Takip Numaranız: ' + refCode);
+  const submit = form.querySelector('[type=submit]');
+  const error = document.querySelector('#applicationError');
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (currentStep !== steps.length - 1 || submit.disabled) return;
+    submit.disabled = true;
+    error.textContent = '';
+    const data = {};
+    for (const field of form.querySelectorAll('input,select')) {
+      data[field.id] = field.type === 'checkbox' ? field.checked : field.value;
+    }
+    try {
+      const response = await fetch('/api/applications', {
+        method:'POST', headers:{'Content-Type':'application/json','X-Enderun':'1'},
+        body:JSON.stringify(data)
+      });
+      const result = await response.json();
+      if (!response.ok || !result.ref) throw Error(result.error || 'Başvuru kaydedilemedi.');
+      document.querySelector('#modalRefCode').textContent = result.ref;
+      document.querySelector('#modalStudentName').textContent = data.ogrenciAdSoyad;
+      document.querySelector('#successModal').classList.add('active');
+      form.reset();
+    } catch (err) {
+      error.textContent = err instanceof TypeError || err instanceof SyntaxError
+        ? 'Sunucuya ulaşılamadı. Başvurunuzu kontrol etmek için idareyle iletişime geçin.' : err.message;
+      submit.disabled = false;
     }
   });
 }

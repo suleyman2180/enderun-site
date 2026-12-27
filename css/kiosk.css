@@ -619,3 +619,30 @@ body.kiosk-body {
   0% { transform: translate3d(0, 0, 0); }
   100% { transform: translate3d(-100%, 0, 0); }
 }
+
+.k-slide-item :is(h2,p,.k-events-month,p + div) {
+  display:-webkit-box;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:2;
+  overflow:hidden;
+  overflow-wrap:anywhere;
+}
+.k-slide-item p { -webkit-line-clamp:3 }
+
+@media(max-width:1000px) {
+  body.kiosk-body { width:100%; height:auto; overflow:auto }
+  .kiosk-frame { width:100%; padding:1rem; min-width:0 }
+  .k-controls { position:static; flex-wrap:wrap; justify-content:center; opacity:1; padding:.65rem }
+  .k-header,.k-countdown,.k-events-head,.k-dates,.k-weather-wrap,.k-wisdom-header {
+    flex-wrap:wrap; gap:.6rem; justify-content:center; text-align:center
+  }
+  .k-clock-wrap { text-align:center }
+  .k-body { grid-template-columns:minmax(0,1fr); overflow:visible }
+  .k-col-left,.k-col-right { height:auto }
+  .k-prayer-grid { grid-template-columns:repeat(auto-fit,minmax(75px,1fr)) }
+  .k-slide-item.active,.k-history-box { flex:auto }
+  .k-wisdom-container { grid-template-columns:minmax(0,1fr) }
+  .k-slide-item .k-events-box > div:last-child { flex-wrap:wrap; justify-content:center }
+  .k-slide-item img { max-width:100% }
+  .k-events-box { padding:1rem; overflow-wrap:anywhere }
+}

@@ -516,6 +516,8 @@ let isPaused = false;
 let currentSlideIndex = 0;
 
 function initKioskSlideRotation() {
+  clearInterval(slideInterval);
+  currentSlideIndex = 0;
   const slides = document.querySelectorAll('.k-slide-item');
   const progressBar = document.getElementById('kSlideProgress');
   const totalSlides = slides.length;

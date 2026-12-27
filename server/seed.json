@@ -1,0 +1,56 @@
+{
+  "clubs": [
+    {
+      "id": "izbitech",
+      "name": "İZBİTECH",
+      "description": "İzbitech Teknoloji Kulübü; talebelerimizin algoritmik düşünme, modern yazılım mimarisi, 3D modelleme ve robotik sistemleri öğrenmesini amaçlayan ihtisas kulübüdür."
+    },
+    {
+      "id": "ahsan",
+      "name": "AHSAN",
+      "description": "Ahsan Sanat Kulübü; talebelerimizi Osmanlı tezhip, hüsn-i hat ve ebru sanatlarının incelikleriyle buluşturur. Sahne sanatları ve görsel tasarım atölyeleriyle estetik idraki en üst seviyeye taşır."
+    },
+    {
+      "id": "ahenkk",
+      "name": "AHENKK",
+      "description": "Ahenkk Edebiyat Kulübü; yurdumuzun kütüphanesinde Doğu ve Batı klasiklerinin derinlemesine tahlillerini, münazara halkalarını ve genç kalemler için yazarlık atölyelerini organize eder."
+    },
+    {
+      "id": "soset",
+      "name": "SOSET",
+      "description": "Soset Kulübü; yurdumuzun sosyal, kültürel ve sportif faaliyetlerini koordine eder. Doğa yürüyüşleri, gençlik kampları, tarihî medeniyet gezileri ve spor turnuvaları düzenler."
+    }
+  ],
+  "events": [
+    {
+      "title": "Teknoloji & 3D Prototip Sergisi",
+      "description": "Talebelerimizin 3D yazıcılarla tasarlayıp ürettiği mekanik parçaların, robotik prototiplerin ve simülasyon projelerinin tanıtıldığı dönem sergisi.",
+      "club": "izbitech",
+      "kind": "Büyük etkinlik",
+      "date": "2026-09-18T20:00",
+      "schedule": "",
+      "location": "Enderun Konferans Salonu",
+      "published": true
+    },
+    {
+      "title": "Geleneksel Sıcak Helva & Çay İkramı",
+      "description": "Büyük etkinlik akabinde tüm talebelerimize taze demlenmiş çay eşliğinde geleneksel sıcak un helvası ve tatlı ikramı yapılır.",
+      "club": "ahsan",
+      "kind": "İkram",
+      "date": "2026-09-18T21:00",
+      "schedule": "",
+      "location": "Enderun Yemekhanesi & Bahçe",
+      "published": true
+    },
+    {
+      "title": "Haftalık Atölye & Meclisler",
+      "description": "1. hafta (Salı) Ahenkk — Doğu Klasikleri Kitap Tahlil Meclisi.\n2. hafta (Pazartesi) İzbitech — 3D Modelleme & Dilimleme Pratiği.\n3. hafta (Salı) Soset — Geleneksel Mangala & Satranç Turnuvası.",
+      "club": "",
+      "kind": "Atölye",
+      "date": "",
+      "schedule": "Eylül 2026 • Pazartesi ve Salı 20.00",
+      "location": "Kütüphane, Atölye & Salonlar",
+      "published": true
+    }
+  ]
+}

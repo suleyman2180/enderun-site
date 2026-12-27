@@ -5,11 +5,58 @@ Bu rehber, **Ahmediye Enderun Talebe Yurdu** (İzmir / Bornova) web sitesini ve 
 
 ---
 
+## Yönetim paneli
+
+**Yönetici girişi** bağlantısı ana sayfanın en altındadır. Panelin yolu `/admin`. Etkinlikleri, afişleri, kulüp açıklamalarını ve ön kayıtları bu panelden yönetin. Bu alanlarda HTML dosyalarını düzenlemek, veritabanındaki kayıtları değiştirmez.
+
+### İlk kurulum
+
+Node.js 24 ve kalıcı, yazılabilir bir disk kullanın. Proje dizininde Bash ile yerel olarak çalıştırmak için aşağıdaki komutları kullanabilirsiniz.
+
+```bash
+npm ci
+npm test
+read -rsp "Yönetici parolası (en az 16 karakter) " ADMIN_PASSWORD
+export ADMIN_PASSWORD
+npm start
+```
+
+Tarayıcıda [yerel paneli](http://127.0.0.1:3000/admin) açın. Tek bir yönetici parolası vardır. Güçlü, benzersiz bir parola belirleyin. Parolayı Git'e veya HTML dosyasına yazmayın. Oturum dört saat geçerlidir ve sunucu yeniden başladığında kapanır.
+
+İlk açılışta `server/seed.json` içindeki mevcut etkinlikler ve dört kulüp SQLite'a aktarılır. **Ön kayıt kapalı** başlar. İlk yayından önce eski etkinlikleri ve içerikleri kontrol edin.
+
+### Günlük işlemler
+
+- **Etkinlikler** bölümünde **Yeni etkinlik** düğmesine basın. Başlık, kulüp, tür, açıklama ve yeri girin. Tek seferlik etkinliğe tarih ve saat, tekrarlanan etkinliğe “Her salı 20.00” gibi bir program yazın. Tarihli etkinlikler için ziyaretçiler takvim dosyası indirebilir.
+- **Afiş yükle** ile JPG, PNG veya WebP seçin. Üst sınırlar 5 MB ve 25 megapikseldir. Sunucu dosyayı en fazla 1800 piksele küçültüp WebP olarak kaydeder. Afişi kaldırırsanız yurt logosu görünür.
+- **Sitede yayımla** işaretli değilse etkinlik taslak olarak kalır. İşareti kaldırıp kaydederek yayını durdurabilirsiniz. Etkinliği silmek afişini de siler. Ana sayfada en fazla üç etkinlik, aylık panoda tüm yayımlanan etkinlikler görünür. TV ekranı her 30 saniyede bir yenilenir.
+- **Kulüpler** bölümünde açıklamayı değiştirip ilgili kulübün kaydet düğmesine basın.
+- **Başvuru dönemi** bölümünde dönem adı, duyuru, başlangıç ve bitişi girin. Tarihler Türkiye saatidir. Kabul kutusunu işaretleyip kaydedin. Başlangıç dahildir, bitiş anında kayıtlar kapanır. Erken kapatmak için kutunun işaretini kaldırıp kaydedin.
+- **Başvurular** bölümünde öğrenci adı, dönem veya takip numarasıyla arayın. Ayrıntılar için kaydı açın. Silme işlemi kalıcıdır. Sistem e-posta ya da SMS göndermez. Daha önce yalnızca tarayıcıda üretilmiş takip numaraları için geçmiş kayıt yoktur.
+
+### Canlı ortam ve veri güvenliği
+
+GitHub Pages gibi statik barındırma hizmetleri paneli ve başvuru kayıtlarını çalıştırmaz. Node.js sunucusunu tek süreç olarak, alan adının kökünde HTTPS üzerinden çalıştırın. Başlatma komutu `npm start`, bağımlılık kurulumu `npm ci --omit=dev` şeklindedir. Ortam değişkenlerini barındırma hizmetinden ayarlayın.
+
+| Değişken | Ayar |
+| --- | --- |
+| `ADMIN_PASSWORD` | En az 16 karakterlik gizli değer. Değiştirince süreci yeniden başlatın. |
+| `NODE_ENV` | Canlı ortamda `production`. Bu ayarla oturum çerezi yalnızca HTTPS üzerinden gönderilir. |
+| `DATA_DIR` | Kalıcı ve özel dizin. Örneğin `/var/lib/enderun`. Varsayılan dizin `private-data` olur. |
+| `HOST`, `PORT` | Varsayılan `127.0.0.1`, `3000`. Konteynerde gerekiyorsa `HOST=0.0.0.0` kullanın. |
+| `PROXY_HOPS` | Yalnızca güvenilir ters vekil arkasında, doğrudan erişim engelliyse vekil sayısını girin. Tek vekil için `1`. |
+
+Ters vekil tüm yolları Node.js'e iletmeli, afişler için en az 7 MB istek kabul etmeli ve `/api/` yanıtlarını önbelleğe almamalıdır. Proje kökünü ayrı bir statik dosya sunucusuna açmayın. Parola denemeleri ve başvurular IP başına 15 dakikada sırasıyla 12 ve 10 istekle sınırlıdır.
+
+Başvurular, duyurular ve afişler `DATA_DIR/enderun.sqlite` dosyasındadır. Yedek almak için uygulamayı durdurup dosyayı güvenli bir yere kopyalayın veya SQLite yedekleme aracını kullanın. Uygulama veritabanını kendisi şifrelemez. Disk ve yedekleri şifreleyin, erişimi yetkili kişilerle sınırlayın. Ön kayıt T.C. kimlik numarası istemez. Başvuruyu açmadan önce kurumun KVKK aydınlatma metnini, veri saklama süresini ve silme uygulamasını netleştirin.
+
+---
+
 ## 📂 1. Dosya ve Klasör Haritası
 
 | Dosya / Klasör | Ne İşe Yarar? | Ne Zaman Değiştirilir? |
 | :--- | :--- | :--- |
-| **`etkinlikler.html`** | Güncel ayın etkinlik panosu | **Her ay başında** (1 Büyük Etkinlik, 1 İkram, 2-3 Küçük Etkinlik) |
+| **`etkinlikler.html`** | Güncel ayın etkinlik panosu | İçerik için yönetim panelini kullanın |
 | **`kiosk.html`** | Lobi & koridor TV dijital panosu | **Haftalık/Aylık** (Slaytlar, Âyet, Hadis, Kayan Duyurular) |
 | **`galeri.html`** | Yurt içi/dışı, kulüp odaları ve geçmiş etkinlikler | Yeni fotoğraf çekildiğinde veya eski etkinlik arşivi eklendiğinde |
 | **`kulupler.html`** | 4 İhtisas Kulübü tanıtımı ve atölyeleri | Kulüp atölye veya alanları güncellendiğinde |
@@ -87,15 +134,15 @@ localStorage.setItem('FAZILET_API_KEY', 'BURAYA_API_ANAHTARINIZ');
 
 ## 🖼️ 5. Otomatik Galeri ve Resim Yükleme Rehberi (`galeri.html`)
 
-Sistemde galeri **%100 tam otomatik ve canlı** hale getirilmiştir. Herhangi bir kod yazmanıza veya komut çalıştırmanıza gerek yoktur:
+Galeri fotoğrafları afişlerden ayrı tutulur. Galeri için dosya senkronizasyonunu kullanın.
 
 ### A) Resimleri Klasörlere Bırakma:
-- Masaüstündeki `enderun` klasörünün içindeki **`images`** klasörüne (veya `assets/images/`) resimlerinizi sürükleyip bırakmanız yeterlidir.
+- Fotoğrafları proje içindeki `assets/images/` dizinine ekleyin.
 - Klasör ayrımı yapmak isterseniz:
-  - **Kulüp Odaları İçin:** `images/kulupoda/`
-  - **Yurt İçi / Dışı İçin:** `images/yurt/`
-  - **Geçmiş Etkinlikler İçin:** `images/etkinlik/`
-  - **Genel Resimler İçin:** Doğrudan `images/` klasörüne atabilirsiniz.
+  - **Kulüp Odaları İçin:** `assets/images/kulupoda/`
+  - **Yurt İçi / Dışı İçin:** `assets/images/yurt/`
+  - **Geçmiş Etkinlikler İçin:** `assets/images/etkinlik/`
+  - **Genel Resimler İçin:** Doğrudan `assets/images/` klasörüne atabilirsiniz.
 
 ### B) İsimlendirme Kuralı (Otomatik Başlık):
 Resim dosyasının adını ne yaparsanız, sitede **temiz başlık** olarak o görünür:
@@ -104,7 +151,7 @@ Resim dosyasının adını ne yaparsanız, sitede **temiz başlık** olarak o g�
 - `ahsan-buyuk-etkinlik.jpg` ➔ **Ahsan Büyük Etkinlik**
 
 ### C) Canlı Otomatik Yayınlama (Arka Plan Gözlemcisi):
-Resmi klasöre sürüklediğiniz anda, sistem arka planda resmi **anında algılar** ve web sitesinde canlı yayınlar.
+Değişiklikleri izlemek için `node sync-galeri.js --watch` çalıştırın. Bu işlem `npm start` komutundan bağımsızdır. Üretilen liste dosyalarını ve fotoğrafları da yayına alın.
 *(İsterseniz manuel güncelleme için terminalden `node sync-galeri.js` komutunu da çalıştırabilirsiniz.)*
 
 ---

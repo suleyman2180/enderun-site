@@ -27,12 +27,8 @@ window.addEventListener('error', (e) => {
 document.addEventListener('DOMContentLoaded', () => {
   initNavbar();
   initCounters();
-  initDynamicGallery();
-  initGalleryFilter();
-  initLightbox();
   initFaqAccordion();
   initFaqSearch();
-  initMonthSelector();
   initToasts();
 });
 
@@ -127,127 +123,9 @@ function initCounters() {
   counterElements.forEach(el => observer.observe(el));
 }
 
-/* ═══ 3. DİNAMİK GALERİ YÜKLEYİCİ (OTOMATİK YAYINLAMA & CANLI GÜNCELLEME) ═══ */
-function initDynamicGallery() {
-  const grid = document.querySelector('.gallery-grid');
-  if (!grid) return;
-
-  function renderGallery(items) {
-    if (!Array.isArray(items) || items.length === 0) return;
-    grid.innerHTML = items.map(item => `
-      <div class="gallery-item" data-category="${item.category}">
-        <img src="${item.src}" alt="${item.title}">
-        <div class="gallery-item-overlay">
-          <div class="gallery-item-title">${item.title}</div>
-        </div>
-      </div>
-    `).join('');
-  }
-
-  // 1. İlk render (galeri-data.js üzerinden)
-  if (Array.isArray(window.ENDERUN_GALLERY_ITEMS)) {
-    renderGallery(window.ENDERUN_GALLERY_ITEMS);
-  }
-
-  // 2. Canlı senkronizasyon (galeri.json üzerinden periyodik kontrol)
-  let lastJsonStr = '';
-  function checkLiveGalleryUpdates() {
-    fetch('assets/images/galeri.json?t=' + Date.now())
-      .then(res => res.json())
-      .then(data => {
-        const jsonStr = JSON.stringify(data);
-        if (jsonStr !== lastJsonStr) {
-          lastJsonStr = jsonStr;
-          window.ENDERUN_GALLERY_ITEMS = data;
-          renderGallery(data);
-
-          // Aktif filtre seçiliyse tekrar uygula
-          const activeBtn = document.querySelector('.gallery-filter-btn.active');
-          if (activeBtn) {
-            const filter = activeBtn.getAttribute('data-filter');
-            document.querySelectorAll('.gallery-item').forEach(item => {
-              const cat = item.getAttribute('data-category');
-              item.style.display = (filter === 'all' || cat === filter) ? 'block' : 'none';
-            });
-          }
-        }
-      })
-      .catch(() => {});
-  }
-
-  checkLiveGalleryUpdates();
-  setInterval(checkLiveGalleryUpdates, 4000);
-}
-
-/* ═══ 4. GALLERY FILTERING ═══ */
-function initGalleryFilter() {
-  const filterBtns = document.querySelectorAll('.gallery-filter-btn');
-  if (!filterBtns.length) return;
-
-  filterBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      filterBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-
-      const filter = btn.getAttribute('data-filter');
-      const galleryItems = document.querySelectorAll('.gallery-item');
-
-      galleryItems.forEach(item => {
-        const cat = item.getAttribute('data-category');
-        if (filter === 'all' || cat === filter) {
-          item.style.display = 'block';
-          item.style.animation = 'fadeInDown 0.4s ease forwards';
-        } else {
-          item.style.display = 'none';
-        }
-      });
-    });
-  });
-}
-
-/* ═══ 5. GALLERY LIGHTBOX MODAL ═══ */
-function initLightbox() {
-  const lightbox = document.getElementById('galleryLightbox');
-  const lightboxImg = document.getElementById('lightboxImg');
-  const lightboxCaption = document.getElementById('lightboxCaption');
-  const lightboxClose = document.getElementById('lightboxClose');
-
-  if (!lightbox) return;
-
-  // Dinamik olarak eklenen veya mevcut galeri elemanlarına tıklama olayını delege et
-  document.addEventListener('click', (e) => {
-    const item = e.target.closest('.gallery-item');
-    if (!item) return;
-
-    const img = item.querySelector('img');
-    const title = item.querySelector('.gallery-item-title')?.textContent || '';
-
-    if (img && lightboxImg) {
-      lightboxImg.src = img.src;
-      lightboxImg.alt = img.alt || title;
-    }
-    if (lightboxCaption) {
-      lightboxCaption.innerHTML = `<strong style="font-size: 1.15rem; color: #fff;">${title}</strong>`;
-    }
-    lightbox.classList.add('active');
-    document.body.style.overflow = 'hidden';
-  });
-
-  function closeLightbox() {
-    lightbox.classList.remove('active');
-    document.body.style.overflow = '';
-  }
-
-  lightboxClose?.addEventListener('click', closeLightbox);
-  lightbox.addEventListener('click', (e) => {
-    if (e.target === lightbox) closeLightbox();
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && lightbox.classList.contains('active')) {
-      closeLightbox();
-    }
-  });
+function normalizeSearch(value) {
+  return value.toLocaleLowerCase('tr').normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i');
 }
 
 /* ═══ 6. FAQ ACCORDION ═══ */
@@ -281,16 +159,13 @@ function initFaqSearch() {
   if (!input) return;
   const status = document.getElementById('faqStatus');
   const clear = document.getElementById('faqClear');
-  const normalize = value => value.toLocaleLowerCase('tr').normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i');
-
   const entries = Array.from(document.querySelectorAll('.faq-accordion-item'), item => ({
     item,
-    text: normalize(item.textContent)
+    text: normalizeSearch(item.textContent)
   }));
 
   function filter() {
-    const terms = normalize(input.value).split(/\s+/).filter(Boolean);
+    const terms = normalizeSearch(input.value).split(/\s+/).filter(Boolean);
     let count = 0;
     for (const { item, text } of entries) {
       item.hidden = !terms.every(term => text.includes(term));
@@ -309,32 +184,6 @@ function initFaqSearch() {
     input.focus();
   });
   filter();
-}
-
-/* ═══ 7. MONTH SELECTOR FOR EVENTS PANO ═══ */
-function initMonthSelector() {
-  const monthBtns = document.querySelectorAll('.month-btn');
-  const eventSections = document.querySelectorAll('.month-events-wrapper');
-
-  if (!monthBtns.length || !eventSections.length) return;
-
-  monthBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      monthBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-
-      const targetMonth = btn.getAttribute('data-month');
-
-      eventSections.forEach(sec => {
-        if (sec.getAttribute('data-month') === targetMonth) {
-          sec.style.display = 'grid';
-          sec.style.animation = 'fadeInDown 0.35s ease forwards';
-        } else {
-          sec.style.display = 'none';
-        }
-      });
-    });
-  });
 }
 
 /* ═══ 8. TOAST NOTIFICATION UTILITY ═══ */
