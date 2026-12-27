@@ -5,7 +5,15 @@ Bu rehber, **Ahmediye Enderun Talebe Yurdu** (İzmir / Bornova) web sitesini ve 
 
 ---
 
-## Yönetim paneli
+## Canlı site ve yönetici girişi
+
+[Canlı site](https://suleyman2180.github.io/enderun-site/) GitHub Pages üzerinde `master` dalından yayımlanır. Ana sayfanın altındaki **Yönetici girişi** bağlantısı [yönetim panelini](https://ahmediye-enderun-yonetim.s-leyman-adl-6755.chatgpt.site/admin) açar. **ChatGPT ile giriş yap** düğmesinden site sahibi hesabınızla oturum açın. Başka bir hesap açıksa **Hesap değiştir** bağlantısını kullanın.
+
+Yayımlanan içerikler, başvuru dönemi ve başvuruların kaynağı Sites üzerindeki D1 veritabanıdır. Afişler R2'de tutulur. Sunucu yönetici yetkisini Sites oturumuyla ve gizli `OWNER_EMAIL` değeriyle denetler. Ana sayfa ve pano API'den okur. Paneldeki güncellemeler için GitHub'a yeniden kod göndermeniz gerekmez.
+
+Canlı hizmet ve yerel Node.js kurulumu ayrı veritabanları kullanır. GitHub'daki değişiklikler Sites üzerinde çalışan sunucuyu otomatik güncellemez. Canlı sürümde başvuru açmadan önce KVKK aydınlatması, veri aktarımı ve saklama düzenini kurumunuzla doğrulayın.
+
+## Yerel Node.js yönetim paneli
 
 **Yönetici girişi** bağlantısı ana sayfanın en altındadır. Panelin yolu `/admin`. Etkinlikleri, afişleri, kulüp açıklamalarını ve ön kayıtları bu panelden yönetin. Bu alanlarda HTML dosyalarını düzenlemek, veritabanındaki kayıtları değiştirmez.
 
@@ -34,7 +42,7 @@ Tarayıcıda [yerel paneli](http://127.0.0.1:3000/admin) açın. Tek bir yöneti
 - **Başvuru dönemi** bölümünde dönem adı, duyuru, başlangıç ve bitişi girin. Tarihler Türkiye saatidir. Kabul kutusunu işaretleyip kaydedin. Başlangıç dahildir, bitiş anında kayıtlar kapanır. Erken kapatmak için kutunun işaretini kaldırıp kaydedin.
 - **Başvurular** bölümünde öğrenci adı, dönem veya takip numarasıyla arayın. Ayrıntılar için kaydı açın. Silme işlemi kalıcıdır. Sistem e-posta ya da SMS göndermez. Daha önce yalnızca tarayıcıda üretilmiş takip numaraları için geçmiş kayıt yoktur.
 
-### Canlı ortam ve veri güvenliği
+### Bağımsız Node.js sunucusu ve veri güvenliği
 
 GitHub Pages gibi statik barındırma hizmetleri paneli ve başvuru kayıtlarını çalıştırmaz. Node.js sunucusunu tek süreç olarak, alan adının kökünde HTTPS üzerinden çalıştırın. Başlatma komutu `npm start`, bağımlılık kurulumu `npm ci --omit=dev` şeklindedir. Ortam değişkenlerini barındırma hizmetinden ayarlayın.
 

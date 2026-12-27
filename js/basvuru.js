@@ -86,7 +86,7 @@ function initApplicationWizard() {
       data[field.id] = field.type === 'checkbox' ? field.checked : field.value;
     }
     try {
-      const response = await fetch('/api/applications', {
+      const response = await fetch(window.enderunOrigin + '/api/applications', {
         method:'POST', headers:{'Content-Type':'application/json','X-Enderun':'1'},
         body:JSON.stringify(data)
       });

@@ -244,7 +244,9 @@ async function load() {
   renderPeriod(site.period);
   page('events');
 }
-load().catch(() => {
+if (window.enderunOrigin !== location.origin) {
+  location.replace(window.enderunOrigin + '/admin');
+} else load().catch(() => {
   signOut();
   if (!serverAvailable) {
     $('#login button').disabled = true;

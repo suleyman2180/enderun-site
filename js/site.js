@@ -118,7 +118,7 @@
   let lastEvents;
   async function refresh() {
     try {
-      const response = await fetch('/api/content',{cache:'no-store'});
+      const response = await fetch(window.enderunOrigin + '/api/content',{cache:'no-store'});
       if (!response.ok) return;
       const { period, clubs, events } = await response.json();
       registration(period);
@@ -127,7 +127,10 @@
           $('.club-card a[href="kulupler.html#' + club.id + '"]')?.parentElement.querySelector('p');
         if (desc) desc.textContent = club.description;
       }
-      for (const e of events) e.clubName = clubs.find(c=>c.id === e.club)?.name;
+      for (const e of events) {
+        e.clubName = clubs.find(c => c.id === e.club)?.name;
+        e.image = new URL(e.image, window.enderunOrigin).href;
+      }
       if (grid) board(events);
       if (slide && lastEvents !== JSON.stringify(events)) {
         kiosk(events);
