@@ -918,3 +918,23 @@
   from { transform: translateX(100%); opacity: 0; }
   to { transform: translateX(0); opacity: 1; }
 }
+
+.faq-search-input { padding-right: 3.5rem; }
+#faqClear {
+  position: absolute;
+  right: .5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  border: 0;
+  color: var(--cyan-soft);
+  font-size: 1.6rem;
+  cursor: pointer;
+}
+#faqStatus:not(:empty) {
+  margin: -1.5rem 0 1.5rem;
+  color: #cbd5e1;
+}
+.faq-accordion-item[hidden] { display: none; }

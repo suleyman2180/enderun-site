@@ -51,18 +51,39 @@ function initNavbar() {
   }, { passive: true });
 
   if (mobileToggle && navContainer) {
+    navContainer.id ||= 'site-navigation';
+    mobileToggle.setAttribute('aria-controls', navContainer.id);
+
+    function setOpen(open) {
+      navContainer.classList.toggle('open', open);
+      mobileToggle.setAttribute('aria-expanded', String(open));
+    }
+
+    setOpen(false);
     mobileToggle.addEventListener('click', () => {
-      navContainer.classList.toggle('open');
-      const isOpen = navContainer.classList.contains('open');
-      mobileToggle.setAttribute('aria-expanded', isOpen);
+      const open = !navContainer.classList.contains('open');
+      setOpen(open);
+      if (open) navContainer.querySelector('a')?.focus();
     });
 
-    document.addEventListener('click', (e) => {
-      if (!header.contains(e.target) && navContainer.classList.contains('open')) {
-        navContainer.classList.remove('open');
-        mobileToggle.setAttribute('aria-expanded', 'false');
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && navContainer.classList.contains('open')) {
+        setOpen(false);
+        mobileToggle.focus();
       }
     });
+
+    function closeOutside(event) {
+      if (!navContainer.contains(event.target) && !mobileToggle.contains(event.target)) {
+        setOpen(false);
+      }
+    }
+    document.addEventListener('click', closeOutside);
+    document.addEventListener('focusin', closeOutside);
+    navContainer.addEventListener('click', event => {
+      if (event.target.closest('a')) setOpen(false);
+    });
+    window.matchMedia('(max-width: 900px)').addEventListener('change', () => setOpen(false));
   }
 }
 
@@ -234,53 +255,60 @@ function initFaqAccordion() {
   const accordions = document.querySelectorAll('.faq-accordion-item');
   if (!accordions.length) return;
 
-  accordions.forEach(item => {
-    const btn = item.querySelector('.faq-question-btn');
-    btn?.addEventListener('click', () => {
-      const isActive = item.classList.contains('active');
-      
-      const parentGroup = item.closest('.faq-category-group');
-      if (parentGroup) {
-        parentGroup.querySelectorAll('.faq-accordion-item').forEach(sibling => {
-          sibling.classList.remove('active');
-        });
-      }
+  function expand(item, open) {
+    item.classList.toggle('active', open);
+    item.querySelector('.faq-question-btn').setAttribute('aria-expanded', String(open));
+  }
 
-      if (!isActive) {
-        item.classList.add('active');
-      }
+  accordions.forEach((item, index) => {
+    const btn = item.querySelector('.faq-question-btn');
+    const panel = item.querySelector('.faq-answer-panel');
+    panel.id ||= `faq-answer-${index + 1}`;
+    btn.setAttribute('aria-controls', panel.id);
+    item.querySelector('.faq-icon-toggle')?.setAttribute('aria-hidden', 'true');
+    expand(item, item.classList.contains('active'));
+    btn.addEventListener('click', () => {
+      const open = !item.classList.contains('active');
+      item.closest('.faq-category-group')?.querySelectorAll('.faq-accordion-item.active')
+        .forEach(sibling => expand(sibling, false));
+      expand(item, open);
     });
   });
 }
 
-/* ═══ 6. FAQ LIVE INSTANT SEARCH ═══ */
 function initFaqSearch() {
-  const searchInput = document.getElementById('faqSearchInput');
-  const faqItems = document.querySelectorAll('.faq-accordion-item');
-  const noResultMsg = document.getElementById('faqNoResults');
+  const input = document.getElementById('faqSearchInput');
+  if (!input) return;
+  const status = document.getElementById('faqStatus');
+  const clear = document.getElementById('faqClear');
+  const normalize = value => value.toLocaleLowerCase('tr').normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i');
 
-  if (!searchInput || !faqItems.length) return;
+  const entries = Array.from(document.querySelectorAll('.faq-accordion-item'), item => ({
+    item,
+    text: normalize(item.textContent)
+  }));
 
-  searchInput.addEventListener('input', (e) => {
-    const query = e.target.value.toLowerCase().trim();
-    let visibleCount = 0;
-
-    faqItems.forEach(item => {
-      const question = item.querySelector('.faq-question-btn')?.textContent.toLowerCase() || '';
-      const answer = item.querySelector('.faq-answer-panel')?.textContent.toLowerCase() || '';
-
-      if (question.includes(query) || answer.includes(query)) {
-        item.style.display = 'block';
-        visibleCount++;
-      } else {
-        item.style.display = 'none';
-      }
-    });
-
-    if (noResultMsg) {
-      noResultMsg.style.display = visibleCount === 0 ? 'block' : 'none';
+  function filter() {
+    const terms = normalize(input.value).split(/\s+/).filter(Boolean);
+    let count = 0;
+    for (const { item, text } of entries) {
+      item.hidden = !terms.every(term => text.includes(term));
+      if (!item.hidden) count++;
     }
+    clear.hidden = !input.value;
+    status.textContent = !terms.length ? '' : count
+      ? `${count} soru bulundu.`
+      : 'Eşleşen soru bulunamadı. Daha kısa bir ifadeyle tekrar deneyin.';
+  }
+
+  input.addEventListener('input', filter);
+  clear.addEventListener('click', () => {
+    input.value = '';
+    filter();
+    input.focus();
   });
+  filter();
 }
 
 /* ═══ 7. MONTH SELECTOR FOR EVENTS PANO ═══ */

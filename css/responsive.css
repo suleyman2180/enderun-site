@@ -41,6 +41,9 @@
   .nav-pill-container {
     position: fixed;
     top: 75px;
+    max-height: calc(100vh - 90px);
+    max-height: calc(100dvh - 90px);
+    overflow-y: auto;
     left: 1.5rem;
     right: 1.5rem;
     background: rgba(6, 11, 24, 0.96);
@@ -129,4 +132,23 @@
 @keyframes fadeInDown {
   from { opacity: 0; transform: translateY(-10px); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 640px) {
+  .nav-wrapper {
+    padding-inline: .75rem;
+    gap: .5rem;
+  }
+  .nav-actions { gap: .4rem; }
+  .nav-actions .btn {
+    padding: .5rem;
+    font-size: .75rem;
+    line-height: 1.25;
+    text-align: center;
+  }
+  .mobile-toggle { flex: none; }
+  .brand-logo img {
+    max-width: 21vw;
+    object-fit: contain;
+  }
 }

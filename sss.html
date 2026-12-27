@@ -62,13 +62,11 @@
       
       <!-- Live Search Box -->
       <div class="faq-search-box">
-        <span class="faq-search-icon">🔍</span>
-        <input type="text" id="faqSearchInput" class="faq-search-input" placeholder="Sorunuzu arayın (ör: kayıt, AÖL, yemekhane, etüt, Bornova...)">
+        <span class="faq-search-icon" aria-hidden="true">🔍</span>
+        <input type="text" id="faqSearchInput" class="faq-search-input" aria-label="Soru ve cevaplarda ara" placeholder="Kayıt, AÖL, etüt…" enterkeyhint="search">
+        <button id="faqClear" type="button" aria-label="Aramayı temizle" hidden>×</button>
       </div>
-
-      <div id="faqNoResults" style="display: none; text-align: center; padding: 2rem; color: #94a3b8;">
-        Aramanızla eşleşen soru bulunamadı. Lütfen bizimle doğrudan iletişime geçiniz.
-      </div>
+      <p id="faqStatus" role="status"></p>
 
       <div class="faq-category-group">
         
@@ -79,7 +77,7 @@
             <span class="faq-icon-toggle">+</span>
           </button>
           <div class="faq-answer-panel">
-            Yurdumuza yalnızca <strong>9, 10 ve 11. sınıf</strong> (Açık Öğretim Lisesi 1 ila 6. Dönem) düzeyindeki erkek talebeler kabul edilmektedir. <strong>12. sınıf ve YKS adayları yurdumuza kabul edilmemektedir.</strong> Talebelerimizin lise dersleri, sınav takipleri ve ahlakî gelişimleri düzenli etütler ve belletmen rehberliği ile desteklenir.
+            Yurdumuza yalnızca <strong>9, 10 ve 11. sınıf</strong> (Açık Öğretim Lisesi (AÖL) 1 ila 6. Dönem) düzeyindeki erkek talebeler kabul edilmektedir. <strong>12. sınıf ve YKS adayları yurdumuza kabul edilmemektedir.</strong> Talebelerimizin lise dersleri, sınav takipleri ve ahlakî gelişimleri düzenli etütler ve belletmen rehberliği ile desteklenir.
           </div>
         </div>
 
