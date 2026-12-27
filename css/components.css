@@ -200,6 +200,9 @@
 }
 
 .trust-item strong {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 700;
   display: block;
   color: var(--text-white);
   margin-bottom: 0.2rem;
@@ -208,10 +211,12 @@
 .trust-item div > span {
   display: block;
   color: #cbd5e1;
-  font-size: 0.875rem;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 500;
 }
 
-@container (min-width: 37rem) {
+@container (min-width: 39rem) {
   .trust-item {
     grid-row: 1;
     flex-direction: column;
