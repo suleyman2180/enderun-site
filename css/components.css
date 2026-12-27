@@ -172,6 +172,54 @@
   margin-bottom: 3rem;
 }
 
+.hero-trust-row {
+  display: grid;
+  gap: 1rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--gold-border);
+  container-type: inline-size;
+}
+
+.trust-item {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  line-height: 1.45;
+}
+
+.trust-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  font-size: 1.2rem;
+  background: var(--bg-card-solid);
+  border: 1px solid var(--gold-border);
+  border-radius: var(--radius-md);
+}
+
+.trust-item strong {
+  display: block;
+  color: var(--text-white);
+  margin-bottom: 0.2rem;
+}
+
+.trust-item div > span {
+  display: block;
+  color: #cbd5e1;
+  font-size: 0.875rem;
+}
+
+@container (min-width: 37rem) {
+  .trust-item {
+    grid-row: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+  }
+}
+
 .hero-stats-row {
   display: flex;
   gap: 2rem;
