@@ -15,17 +15,26 @@
     if (className) el.className = className;
     return el;
   }
+  const cta = $('.hero-cta-group a[href="basvuru.html"]');
   function registration(p) {
-    const cta = $('.hero-cta-group a[href="basvuru.html"]');
-    if (cta) cta.textContent = p.open ? 'Ön Kayıt Yap →' : 'Başvuru Dönemini Gör →';
-    if (!form) return;
-    $('.page-banner .badge-1972').textContent = p.label;
-    $('.container-narrow').classList.toggle('registration-closed', !p.open);
-    $('.app-form-wrapper').inert = !p.open;
-    $('.app-form-wrapper').setAttribute('aria-hidden',String(!p.open));
-    $('.registration-closed-notice h2').textContent = p.open ? 'Başvurular açık' : 'Başvurular kapalı';
-    $('#periodDates').textContent = p.enabled ? format(p.start) + ' – ' + format(p.end) + ' (Türkiye saati)' : '';
-    $('#periodNotice').textContent = p.notice;
+    const open = p?.open === true;
+    if (cta) cta.textContent = open ? 'Ön Kayıt Yap →' : 'Başvuru Dönemini Gör →';
+    if (!form) return open;
+    const wrapper = $('.app-form-wrapper');
+    const notice = $('.registration-closed-notice');
+    $('.page-banner .badge-1972').textContent = p?.label || 'BAŞVURU DÖNEMİ';
+    $('.container-narrow').classList.toggle('registration-closed', !open);
+    const hadFocus = !open && wrapper.contains(document.activeElement);
+    wrapper.toggleAttribute('inert', !open);
+    wrapper.setAttribute('aria-hidden', String(!open));
+    notice.querySelector('h2').textContent = p ? (open ? 'Başvurular açık' : 'Başvurular kapalı') : 'Başvuru durumu doğrulanamadı';
+    $('#periodDates').textContent = p?.enabled ? format(p.start) + ' – ' + format(p.end) + ' (Türkiye saati)' : '';
+    $('#periodNotice').textContent = p ? p.notice : 'Başvuru durumu doğrulanamadı. Bağlantı yeniden kurulduğunda kontrol edilecek; girdiğiniz bilgiler korunur.';
+    if (hadFocus) {
+      notice.tabIndex = -1;
+      notice.focus({preventScroll:true});
+    }
+    return open;
   }
   function calendarLink(e) {
     const text = v => v.replace(/([\\;,])/g,'\\$1').replace(/\r?\n/g,'\\n');
@@ -115,13 +124,32 @@
     }
     initKioskSlideRotation();
   }
-  let lastEvents;
-  async function refresh() {
+  let lastEvents, pending;
+  async function refreshContent() {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 8000);
+    let content;
     try {
-      const response = await fetch(window.enderunOrigin + '/api/content',{cache:'no-store'});
-      if (!response.ok) return;
-      const { period, clubs, events } = await response.json();
-      registration(period);
+      const response = await fetch(window.enderunOrigin + '/api/content',{
+        cache:'no-store', signal:controller.signal
+      });
+      if (!response.ok) throw Error('İçerik alınamadı.');
+      content = await response.json();
+      if (typeof content?.period?.open !== 'boolean' || typeof content.period.label !== 'string' ||
+          typeof content.period.notice !== 'string' || typeof content.period.enabled !== 'boolean' ||
+          (content.period.enabled && (!Number.isFinite(+dateTime(content.period.start)) ||
+                                      !Number.isFinite(+dateTime(content.period.end))))) {
+        throw Error('Başvuru dönemi doğrulanamadı.');
+      }
+    } catch (error) {
+      console.warn('İçerik yenilenemedi.',error);
+      return registration(null);
+    } finally {
+      clearTimeout(timer);
+    }
+    const { period, clubs, events } = content;
+    const open = registration(period);
+    try {
       for (const club of clubs) {
         const desc = $('#' + club.id + ' .spotlight-grid > div > p') ||
           $('.club-card a[href="kulupler.html#' + club.id + '"]')?.parentElement.querySelector('p');
@@ -137,9 +165,27 @@
         lastEvents = JSON.stringify(events);
       }
     } catch (error) {
-      console.warn('İçerik yenilenemedi.',error);
+      // Event/card errors must not invalidate a freshly verified admissions period.
+      console.warn('Etkinlikler yenilenemedi.',error);
     }
+    return open;
+  }
+  function refresh() {
+    // Slow requests must not overlap and overwrite fresher period state.
+    pending ||= refreshContent().finally(() => { pending = undefined; });
+    return pending;
+  }
+  if (form) {
+    window.enderunRefreshRegistration = async () => {
+      if (pending) await pending;
+      return refresh();
+    };
   }
   refresh();
-  if (slide || form) setInterval(refresh, 30000);
+  if (slide || form || cta) setInterval(refresh, 30000);
+  if (form || cta) {
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) refresh();
+    });
+  }
 })();
