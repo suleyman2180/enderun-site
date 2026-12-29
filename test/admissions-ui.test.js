@@ -145,3 +145,19 @@ test('network failure on POST preserves inputs and never auto retries',async t=>
   assert.equal(f.$('#veliTelefon').value,'05000000000');
   assert.equal(f.submit.disabled,false);
 });
+
+test('gradient text has a non-transparent system color fallback for forced colors', t=>{
+  const css=fs.readFileSync(path.join(root,'css/style.css'),'utf8');
+  const dom=new JSDOM('<!doctype html><style></style>');
+  t.after(()=>dom.window.close());
+  const sheet=dom.window.document.querySelector('style');
+  // Isolate the rules, avoiding external font imports.
+  sheet.textContent=css.replace(/^@import.*$/gm,'');
+  const media=[...sheet.sheet.cssRules].find(rule=>rule.conditionText==='(forced-colors: active)');
+  assert.ok(media,'Forced colors media query missing');
+  const gradients=[...media.cssRules].find(rule=>rule.selectorText.includes('.gold-gradient') &&
+    rule.selectorText.includes('.cyan-gradient'));
+  assert.ok(gradients,'Both gradient classes must have a fallback');
+  assert.equal(gradients.style.getPropertyValue('background-image'),'none');
+  assert.equal(gradients.style.getPropertyValue('-webkit-text-fill-color').toLowerCase(),'canvastext');
+});
