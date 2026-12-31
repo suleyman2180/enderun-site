@@ -248,6 +248,15 @@ button, input, select, textarea {
   display: inline-block;
 }
 
+/* Forced colors strip gradients; keep highlighted text visible in system colors. */
+@media (forced-colors: active) {
+  .gold-gradient, .cyan-gradient {
+    background-image: none;
+    color: CanvasText;
+    -webkit-text-fill-color: CanvasText;
+  }
+}
+
 .badge-1972 {
   display: inline-flex;
   align-items: center;

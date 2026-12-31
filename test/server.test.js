@@ -99,6 +99,34 @@ test('Dönem, onay ve başvuru kayıt kuralları',async () => {
   assert.deepEqual(await (await admin('applications')).json(),[]);
 });
 
+test('Türkiye saati başlangıç dahil, bitiş hariç; kapalı dönemde kayıt oluşmaz', async t => {
+  const start = Math.floor(Date.now() / 60000) * 60000;
+  const end = start + 60000;
+  const local = ms => new Date(ms + 3 * 3600000).toISOString().slice(0,16);
+  const tick = t.mock.method(Date,'now',() => start - 1);
+  const p = {label:'Sınır testi',enabled:true,start:local(start),end:local(end),notice:''};
+  const data = {
+    ogrenciAdSoyad:'Sentetik Talebe',ogrenciOkul:'aol',ogrenciSinif:'1-2',ogrenciTelefon:'',ogrenciEposta:'',
+    veliAdSoyad:'Sentetik Veli',veliYakinlik:'vasi',veliTelefon:'05000000000',veliAdres:'Test',
+    onayKural:true,onayKvkk:true
+  };
+  assert.ok((await admin('period','PUT',p)).ok);
+  for (const [instant,open] of [[start-1,false],[start,true],[end-1,true],[end,false]]) {
+    tick.mock.mockImplementation(() => instant);
+    assert.equal((await content()).period.open,open);
+    if (!open) assert.equal((await request('/api/applications','POST',data)).status,403);
+  }
+  tick.mock.mockImplementation(() => start);
+  const accepted = await request('/api/applications','POST',data);
+  assert.equal(accepted.status,201);
+  const {ref} = await accepted.json();
+  const rows = await (await admin('applications')).json();
+  assert.equal(rows.length,1);
+  assert.equal(rows[0].ref,ref);
+  assert.ok((await admin('applications/' + ref,'DELETE',{})).ok);
+  assert.ok((await admin('period','PUT',{...p,enabled:false})).ok);
+});
+
 test('Çıkış oturumu sonlandırır',async () => {
   assert.ok((await request('/api/logout','POST',{},true)).ok);
   assert.equal((await admin('content')).status,401);
