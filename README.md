@@ -29,3 +29,7 @@ Tarayıcıda http://127.0.0.1:3000/ adresini açın. Yönetim ve veri güvenliğ
 [GitHub Pages](https://suleyman2180.github.io/enderun-site/) statik arayüzü sunar; canlı yönetim/API hizmeti ayrı çalışır. Yerel SQLite verileri canlı başvurularla aynı değildir. Yerel parolaları, öğrenci ve başvuru kayıtlarını veya veri tabanı yedeklerini depoya eklemeyin. Canlı sistem üzerinde test için gerçek başvuru göndermeyin.
 
 Bu belge mevcut kaynak ve yönetici rehberinden hazırlanmıştır; canlı dağıtım doğrulaması değildir.
+
+## Geliştirme doğrulaması
+
+`npm ci` ve `npm test` (Node.js 24+) ile geçici SQLite veritabanı ve sentetik DOM/başvurular üzerinden regresyon testleri çalışır. `DATA_DIR` halka açık statik dizinlerden ayrı olmalı; uygulama mevcut sembolik bağlantıların gerçek hedeflerini de kontrol eder. Gerçek başvuru bilgilerini test verisi olarak kullanmayın. Güncel çalışmalar ve kalan canlı ortam kontrolleri [handoff.md](handoff.md) içinde.

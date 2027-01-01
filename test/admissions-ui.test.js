@@ -161,3 +161,26 @@ test('gradient text has a non-transparent system color fallback for forced color
   assert.equal(gradients.style.getPropertyValue('background-image'),'none');
   assert.equal(gradients.style.getPropertyValue('-webkit-text-fill-color').toLowerCase(),'canvastext');
 });
+
+test('wizard back navigation clears stale completion and focuses the current heading',async t=>{
+  const f=await fixture(t);const bars=[...f.w.document.querySelectorAll('.wizard-step-indicator')];
+  assert.equal(bars[0].getAttribute('aria-current'),'step');
+  f.$('#ogrenciAdSoyad').value='Sentetik Talebe'; f.$('#ogrenciSinif').value='1-2';
+  f.$('.btn-wizard-next').click();
+  assert.equal(bars[0].classList.contains('completed'),true);
+  assert.equal(bars[1].getAttribute('aria-current'),'step');
+  assert.match(f.w.document.activeElement.textContent,/2\. Adım/);
+  f.$('.btn-wizard-prev').click();
+  assert.equal(bars[0].classList.contains('completed'),false);
+  assert.equal(bars[0].getAttribute('aria-current'),'step');
+  assert.equal(bars[1].hasAttribute('aria-current'),false);
+  assert.match(f.w.document.activeElement.textContent,/1\. Adım/);
+});
+
+test('invalid wizard step stays in place and focuses first invalid input',async t=>{
+  const f=await fixture(t);f.$('#ogrenciAdSoyad').value='';
+  f.$('.btn-wizard-next').click();
+  assert.equal(f.$('#ogrenciAdSoyad'),f.w.document.activeElement);
+  assert.equal(f.$('.wizard-step-indicator').getAttribute('aria-current'),'step');
+  assert.equal(f.state.posts.length,0);
+});

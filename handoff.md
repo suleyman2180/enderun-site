@@ -39,3 +39,11 @@ Bu devirde yalnızca belge değişti. Bulgular seçili dosyaların statik incele
 - Yüksek kontrast için `forced-colors: active` altında altın/cyan gradyan metinleri şeffaf yazı yerine sistem rengi `CanvasText` ile görünür kılan yedek eklendi. CSS kural testi önce eksik kural nedeniyle başarısız, sonra başarılı oldu. Gerçek işletim sistemi yüksek kontrast modu emüle edilemedi; normal renkler değişmedi.
 - Final otomatik test: 21/21 başarılı (6 Node/SQLite, 15 jsdom/CSS). Ayrı yerel sunucu tanılamasında Pages origin'inden `OPTIONS /api/applications` 403 ve Allow-Origin yok; anonim yönetici isteği 401. Pages gerçekten ayrı barındırılan API'yi kullanıyor, dolayısıyla bu yerel sonuç canlı API hakkında kanıt değildir. Barındırılan servisin CORS/OPTIONS sözleşmesi ve gerçek yüksek kontrast modu kaldı. Güvenlik/yetki politikası veya canlı servis değiştirilmedi.
 - Önizleme durduruldu, gerçek kayıt/dağıtım yok. Dönem/başvuru testleri tamamlandı; harici API doğrulaması kapsam dışına çıkmadan ayrı takip edilmeli.
+
+## 1 Ocak 2027 — Birleştirme sonrası doğrulama
+
+- 30 Aralık değişiklikleri sahibin ayrı açık onayıyla [PR #2](https://github.com/suleyman2180/enderun-site/pull/2) üzerinden master'a alındı; [9679b66](https://github.com/suleyman2180/enderun-site/commit/9679b6674eff240069bf2a9b87afc435b5fef438). Devir dalı fast-forward edildi ve master'daki README korundu.
+- Başvuru sihirbazında önceki adıma dönünce tamamlandı gösterimi temizleniyor; geçerli adım `aria-current` ile belirtiliyor. Başarılı geçişte adım başlığı, doğrulama hatasında ilk hatalı alan odaklanıyor. İki yeni jsdom regresyonu.
+- SQLite veri dizini eski sadece sözcüksel klasör kontrolü yerine gerçek symlink hedefleriyle doğrulanıyor. Public assets/css/js/images içindeki veya bu dizinlere takma ad ile ulaşan yollar reddediliyor; dışarıya işaret eden statik kök de korunuyor. İki yeni sentetik yol testi.
+- Node 24.24.0 ile yerel `npm ci` ve `npm test`: 25/25 başarılı. Devir ve master push/PR için yeni GitHub Actions regresyon iş akışı eklendi. Testler yalnızca geçici SQLite ve sentetik başvuru verisiyle çalışır.
+- Hosted Pages API'nin CORS/OPTIONS sözleşmesi, gerçek yüksek kontrast görünümü ve canlı sunucu hâlâ doğrulanmadı. Canlı başvuru, gerçek kişisel veriler, dağıtım, yetkilendirme ayarları ve master bu oturumda değiştirilmedi.

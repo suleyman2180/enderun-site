@@ -7,17 +7,16 @@ const fs = require('node:fs');
 const path = require('node:path');
 const sharp = require('sharp');
 const seed = require('./server/seed.json');
+const { privateDataDir } = require('./server/private-data-path');
 
 const app = express();
 const production = process.env.NODE_ENV === 'production';
 const password = process.env.ADMIN_PASSWORD;
 if (!password || password.length < 16) throw Error('ADMIN_PASSWORD en az 16 karakter olmalı.');
-const dir = path.resolve(process.env.DATA_DIR || path.join(__dirname, 'private-data'));
-for (const folder of ['assets','images','css','js']) {
-  const root = path.join(__dirname,folder);
-  if (dir === root || dir.startsWith(root + path.sep)) throw Error('DATA_DIR herkese açık bir klasör olamaz.');
-}
-fs.mkdirSync(dir, { recursive: true, mode: 0o700 });
+const dir = privateDataDir(__dirname, process.env.DATA_DIR || path.join(__dirname,'private-data'));
+fs.mkdirSync(dir,{recursive:true,mode:0o700});
+// Revalidate after creation so a pre-existing alias cannot expose the DB.
+if (privateDataDir(__dirname,dir)!==dir) throw Error('DATA_DIR konumu değişti.');
 const db = new DatabaseSync(path.join(dir, 'enderun.sqlite'));
 db.exec(`
   CREATE TABLE IF NOT EXISTS clubs (id TEXT PRIMARY KEY, name TEXT, description TEXT);

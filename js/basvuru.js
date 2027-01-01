@@ -15,7 +15,7 @@ function initApplicationWizard() {
   const prevBtns = document.querySelectorAll('.btn-wizard-prev');
   let currentStep = 0;
 
-  function showStep(index) {
+  function showStep(index, navigate = true) {
     steps.forEach((s, idx) => {
       s.style.display = idx === index ? 'block' : 'none';
       if (idx === index) {
@@ -24,26 +24,35 @@ function initApplicationWizard() {
     });
 
     progressBars.forEach((bar, idx) => {
-      if (idx <= index) {
-        bar.classList.add('active');
-        if (idx < index) bar.classList.add('completed');
-      } else {
-        bar.classList.remove('active', 'completed');
-      }
+      bar.classList.toggle('active', idx <= index);
+      bar.classList.toggle('completed', idx < index);
+      if (idx === index) bar.setAttribute('aria-current','step');
+      else bar.removeAttribute('aria-current');
     });
 
-    form.scrollIntoView({ behavior:'smooth' });
+    if (navigate) {
+      const heading=steps[index].querySelector('h3');
+      if (heading) {
+        heading.setAttribute('tabindex','-1');
+        heading.focus({preventScroll:true});
+      }
+      const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+      form.scrollIntoView({behavior: reduced ? 'auto' : 'smooth'});
+    }
   }
+  showStep(0,false);
 
   nextBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       const currentPanel = steps[currentStep];
       const requiredInputs = currentPanel.querySelectorAll('input, select');
       let isValid = true;
+      let firstInvalid = null;
 
       requiredInputs.forEach(input => {
         if ((input.required && !input.value.trim()) || !input.reportValidity()) {
           isValid = false;
+          if (!firstInvalid) firstInvalid=input;
           input.style.borderColor = '#ef4444';
           input.addEventListener('input', () => {
             input.style.borderColor = '';
@@ -52,6 +61,7 @@ function initApplicationWizard() {
       });
 
       if (!isValid) {
+        firstInvalid?.focus();
         if (window.showToast) {
           window.showToast('Lütfen zorunlu alanları doldurunuz.', 'warning');
         }
