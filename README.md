@@ -1,3 +1,13 @@
+<!-- SerUP brand -->
+<p align="center">
+  <a href="https://serup.com.tr/">
+    <img src="assets/brand/serup-badge.png" width="72" height="72" alt="SerUP amblemi">
+  </a>
+  <br>
+  <strong><a href="https://serup.com.tr/">SerUP</a></strong>
+</p>
+<!-- /SerUP brand -->
+
 # Ahmediye Enderun Talebe Yurdu
 
 Yurdun tanıtım sitesi, etkinlik ve kulüp sayfaları, ön kayıt formu ve TV kiosk ekranını içeren Türkçe web projesi.
@@ -33,3 +43,4 @@ Bu belge mevcut kaynak ve yönetici rehberinden hazırlanmıştır; canlı dağ�
 ## Geliştirme doğrulaması
 
 `npm ci` ve `npm test` (Node.js 24+) ile geçici SQLite veritabanı ve sentetik DOM/başvurular üzerinden regresyon testleri çalışır. `DATA_DIR` halka açık statik dizinlerden ayrı olmalı; uygulama mevcut sembolik bağlantıların gerçek hedeflerini de kontrol eder. Gerçek başvuru bilgilerini test verisi olarak kullanmayın. Güncel çalışmalar ve kalan canlı ortam kontrolleri [handoff.md](handoff.md) içinde.
+
