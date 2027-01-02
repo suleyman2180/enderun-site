@@ -34,6 +34,8 @@
       flex-direction: column;
       align-items: center;
       gap: 8px;
+      min-width: 0;
+      text-align: center;
     }
     .step-circle {
       width: 42px;
@@ -68,6 +70,17 @@
     }
     .wizard-step-indicator.active .step-label {
       color: var(--cyan-accent);
+    }
+    /* Keep progress understandable even when colors and shadows disappear. */
+    .step-status {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      overflow-wrap: anywhere;
+    }
+    .wizard-step-indicator[aria-current="step"] .step-status {
+      color: var(--text-main);
+      text-decoration: underline;
     }
     
     .modal-overlay {
@@ -204,14 +217,17 @@
           <div class="wizard-step-indicator active">
             <div class="step-circle">1</div>
             <span class="step-label">Talebe Bilgileri</span>
+            <span class="step-status">Şu an</span>
           </div>
           <div class="wizard-step-indicator">
             <div class="step-circle">2</div>
             <span class="step-label">Veli Bilgileri</span>
+            <span class="step-status">Bekliyor</span>
           </div>
           <div class="wizard-step-indicator">
             <div class="step-circle">3</div>
             <span class="step-label">Onay &amp; Gönder</span>
+            <span class="step-status">Bekliyor</span>
           </div>
         </div>
 

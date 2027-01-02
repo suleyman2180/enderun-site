@@ -28,6 +28,8 @@ function initApplicationWizard() {
       bar.classList.toggle('completed', idx < index);
       if (idx === index) bar.setAttribute('aria-current','step');
       else bar.removeAttribute('aria-current');
+      const status = bar.querySelector('.step-status');
+      if (status) status.textContent = idx < index ? 'Tamamlandı' : idx === index ? 'Şu an' : 'Bekliyor';
     });
 
     if (navigate) {

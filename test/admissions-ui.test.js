@@ -184,3 +184,19 @@ test('invalid wizard step stays in place and focuses first invalid input',async 
   assert.equal(f.$('.wizard-step-indicator').getAttribute('aria-current'),'step');
   assert.equal(f.state.posts.length,0);
 });
+
+test('wizard progress communicates current and completed state in visible text without color',async t=>{
+  const f=await fixture(t);
+  const statuses=()=>[...f.w.document.querySelectorAll('.wizard-step-indicator .step-status')].map(x=>x.textContent.trim());
+  assert.deepEqual(statuses(),['Şu an','Bekliyor','Bekliyor']);
+  f.$('#ogrenciAdSoyad').value='Sentetik Talebe';f.$('#ogrenciSinif').value='1-2';
+  f.$('.btn-wizard-next').click();
+  assert.deepEqual(statuses(),['Tamamlandı','Şu an','Bekliyor']);
+  for (const [id,value] of Object.entries({veliAdSoyad:'Sentetik Veli',veliYakinlik:'vasi',veliTelefon:'05000000000',veliAdres:'Test'})) f.$('#'+id).value=value;
+  f.w.document.querySelectorAll('.btn-wizard-next')[1].click();
+  assert.deepEqual(statuses(),['Tamamlandı','Tamamlandı','Şu an']);
+  f.w.document.querySelectorAll('.btn-wizard-prev')[1].click();
+  assert.deepEqual(statuses(),['Tamamlandı','Şu an','Bekliyor']);
+  f.$('.btn-wizard-prev').click();
+  assert.deepEqual(statuses(),['Şu an','Bekliyor','Bekliyor']);
+});
